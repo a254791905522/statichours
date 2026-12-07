@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee guide — Static Hours privacy</title>
+    <meta name="description" content="Privacy notice for Static Hours. The App Store label says the game does not collect data. Shifts stay on your iPhone or iPad.">
+    <style>
+        :root {
+            --desk: #0e4e55;
+            --desk-deep: #08343a;
+            --cream: #f4ead4;
+            --gold: #e4c15a;
+            --cyan: #7ef3ff;
+            --bezel: #c6c6c6;
+            --ink: #1a1c1e;
+            --muted: #3e454c;
+            --paper: #f4f1ea;
+            --line: #c8c2b6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            color: var(--cream);
+            font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+            background:
+                radial-gradient(800px 360px at 80% -10%, rgba(255, 236, 180, 0.12), transparent 50%),
+                linear-gradient(180deg, #14656e, var(--desk) 40%, var(--desk-deep));
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 30;
+            opacity: 0.16;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.4) 0 1px,
+                transparent 1px 4px
+            );
+        }
+
+        a { color: #083f73; }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: linear-gradient(#1a1a1a, #2a2a2a);
+            border-bottom: 3px solid #f0c431;
+        }
+
+        .top-inner {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--cream);
+        }
+
+        .brand svg { width: 40px; height: 40px; display: block; }
+
+        .brand-name {
+            font-family: "Arial Black", Impact, sans-serif;
+            letter-spacing: 0.08em;
+            font-size: 1.05rem;
+            text-shadow: 0 2px 0 #7d1c16;
+            line-height: 1;
+        }
+
+        .brand-name small {
+            display: block;
+            margin-top: 3px;
+            font-family: Tahoma, sans-serif;
+            letter-spacing: 0.18em;
+            font-size: 0.62rem;
+            color: var(--gold);
+            text-shadow: none;
+        }
+
+        .back {
+            color: var(--cyan);
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+
+        .back:hover { text-decoration: underline; }
+
+        .back:focus-visible, .toc a:focus-visible, .end a:focus-visible {
+            outline: 2px solid var(--cyan);
+            outline-offset: 2px;
+        }
+
+        main {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 26px 18px 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner {
+            margin-bottom: 16px;
+        }
+
+        .banner h1 {
+            font-family: "Arial Black", Impact, sans-serif;
+            font-size: clamp(1.7rem, 4vw, 2.8rem);
+            overflow-wrap: break-word;
+            letter-spacing: 0.03em;
+            line-height: 0.95;
+            text-shadow: 0 3px 0 #8d241c;
+            margin: 8px 0 10px;
+        }
+
+        .kicker {
+            color: var(--gold);
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            font-size: 0.74rem;
+        }
+
+        .banner p { max-width: 42rem; color: #e7f4f2; }
+
+        .stamp {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .stamp span {
+            border: 2px solid rgba(244, 234, 212, 0.5);
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .guide {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            background: var(--bezel);
+            color: var(--ink);
+            border: 2px solid;
+            border-color: #fff #404040 #404040 #fff;
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+            min-height: 480px;
+        }
+
+        .titlebar {
+            grid-column: 1 / -1;
+            background: linear-gradient(90deg, #000080, #1084d0);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .toc {
+            background: #d8d4cc;
+            border-right: 2px solid #808080;
+            padding: 12px 10px 16px;
+        }
+
+        .toc p {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: #4a4038;
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            display: block;
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.84rem;
+            font-weight: 700;
+            padding: 6px 6px;
+            border-left: 3px solid transparent;
+        }
+
+        .toc a:hover { background: #fff; border-left-color: #000080; }
+
+        .page {
+            background: var(--paper);
+            padding: 18px 20px 24px;
+        }
+
+        .page article {
+            padding: 14px 0 16px;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .page article:last-child { border-bottom: 0; }
+
+        .page h2 {
+            font-size: 1.12rem;
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .page p { margin-bottom: 8px; color: #24282c; }
+
+        .page p:last-child { margin-bottom: 0; }
+
+        .page ul { margin: 6px 0 8px 18px; color: #24282c; }
+
+        .page li { margin: 4px 0; }
+
+        .end {
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .end a {
+            text-decoration: none;
+            font-weight: 800;
+            padding: 10px 12px;
+            border: 2px solid #1a120f;
+            box-shadow: 3px 3px 0 #1a120f;
+        }
+
+        .end .home { background: var(--cream); color: #1a120f; }
+        .end .store { background: #000080; color: #fff; border-color: #000; }
+
+        @media (max-width: 800px) {
+            .guide { grid-template-columns: 1fr; }
+            .toc {
+                border-right: 0;
+                border-bottom: 2px solid #808080;
+                display: flex;
+                gap: 6px;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            .toc p { display: none; }
+            .toc a { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; }
+            .toc a:hover { border-bottom-color: #000080; }
+        }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="6" y="14" width="52" height="38" rx="6" fill="#e7d3a4" stroke="#4d4538" stroke-width="2"/>
+                    <rect x="12" y="20" width="40" height="26" rx="3" fill="#101820"/>
+                    <circle cx="24" cy="31" r="3.2" fill="#7ef3ff"/>
+                    <circle cx="40" cy="31" r="3.2" fill="#7ef3ff"/>
+                    <path d="M23 38c3 4 15 4 18 0" fill="none" stroke="#7ef3ff" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="20" y1="14" x2="14" y2="4" stroke="#4d4538" stroke-width="2"/>
+                    <line x1="44" y1="14" x2="50" y2="4" stroke="#4d4538" stroke-width="2"/>
+                    <circle cx="14" cy="4" r="2" fill="#4d4538"/>
+                    <circle cx="50" cy="4" r="2" fill="#4d4538"/>
+                </svg>
+                <span class="brand-name">STATIC HOURS<small>EMPLOYEE GUIDE</small></span>
+            </a>
+            <a class="back" href="index.html">Back to the lobby</a>
+        </div>
+    </header>
+
+    <main>
+        <header class="banner">
+            <p class="kicker">POSTED BY THE ELEVATOR</p>
+            <h1>A shift is not a file we keep.</h1>
+            <p>This employee guide is the privacy notice for Static Hours, a first-person horror game about an office that does not end, and for the pages that introduce it. Read it before you clock in. It is written for version 1.0.</p>
+            <div class="stamp">
+                <span>EFFECTIVE 7 DECEMBER 2026</span>
+                <span>DATA NOT COLLECTED</span>
+                <span>NO GAME ACCOUNT</span>
+            </div>
+        </header>
+
+        <div class="guide">
+            <div class="titlebar">
+                <span>Employee Guide — Privacy</span>
+                <span>Static Hours</span>
+            </div>
+            <nav class="toc" aria-label="Notice sections">
+                <p>CONTENTS</p>
+                <a href="#wall">The notice</a>
+                <a href="#handset">One handset</a>
+                <a href="#label">Store label</a>
+                <a href="#remembers">What a shift remembers</a>
+                <a href="#apple">Apple’s desk</a>
+                <a href="#ears">Halls, not mics</a>
+                <a href="#young">Younger players</a>
+                <a href="#pages">These pages</a>
+                <a href="#ask">If you need a change</a>
+                <a href="#later">Replacing this guide</a>
+            </nav>
+            <div class="page">
+                <article id="wall">
+                    <h2>The notice on the wall</h2>
+                    <p>Static Hours is the game. This guide covers that game on iPhone, iPad, and iPod touch, plus the lobby page and this notice. It does not cover the App Store, an Apple ID, iCloud, or settings that belong to the device itself. Those stay with Apple.</p>
+                    <p>The publisher does not run a player account for Static Hours, and this guide does not ask you to identify yourself to read it.</p>
+                </article>
+
+                <article id="handset">
+                    <h2>Clocked in on one handset</h2>
+                    <p>A shift is played on the device in your hands. Choosing Yellow Rooms or the Basement, switching Sandbox, and tuning button size or look speed are part of that copy of the game. Version 1.0 does not upload a record of the shift to the publisher, and it does not offer a second copy sitting on a publisher server.</p>
+                    <p>There is no Static Hours login. Game Center is not part of this build. If a later version adds an online feature, this guide will be taken down and replaced before that feature is described as current.</p>
+                </article>
+
+                <article id="label">
+                    <h2>The label beside the download</h2>
+                    <p>On the App Store, Static Hours is marked <strong>Data Not Collected</strong>. That is the publisher’s statement for the build you can download: the game is not used to collect data from you. Privacy labels can be revised when a build changes. If the label and this guide ever disagree, trust the label for the build Apple is showing, and expect this page to be rewritten for the new build.</p>
+                    <p>This notice does not invent advertising networks, analytics kits, or cloud saves. None of those are part of the practice described here.</p>
+                </article>
+
+                <article id="remembers">
+                    <h2>What a shift can remember locally</h2>
+                    <p>Anything the game needs in order to continue a session stays with the install. Depending on how you play, that can include:</p>
+                    <ul>
+                        <li>The floor you picked, and whether you are in a story mode or Sandbox.</li>
+                        <li>Control preferences such as button size and look speed.</li>
+                        <li>Progress the game must keep so a level can continue after you leave and come back, on that same device.</li>
+                    </ul>
+                    <p>The game does not ask for your name, a contact list, photos, precise location, or a payment card in order to start a shift. It is free to download.</p>
+                    <p>Local notes remain until you change them in the game or delete the app. Removing the app deletes its local container the way the system usually does. There is no publisher profile to erase, because the publisher does not hold one.</p>
+                </article>
+
+                <article id="apple">
+                    <h2>The front desk belongs to Apple</h2>
+                    <p>Installing, updating, and restoring Static Hours happen through Apple. Apple processes the account, device, and store information involved in that under Apple’s own terms. The publisher does not receive your App Store payment details. Questions about an Apple ID, a receipt, or a device backup go to Apple, not to this guide.</p>
+                </article>
+
+                <article id="ears">
+                    <h2>He listens in the halls, not through the phone</h2>
+                    <p>Mr. Static hunts by sound and sight inside the office. That is a rule of the level. It is not a description of the microphone or the camera on your device. This version does not need to hear the room you are sitting in, or see through the lens, for you to finish a shift.</p>
+                    <p>Headphones are a suggestion because the building is mixed to be uncomfortable in a quiet room. They are not a sign-up.</p>
+                </article>
+
+                <article id="young">
+                    <h2>Players who are not on this shift</h2>
+                    <p>The U.S. App Store rating is 13+. The listing calls out frequent horror and fear themes, and infrequent cartoon or fantasy violence. Static Hours is not made for children under 13. It does not open a child profile, and it does not ask for a birth date, a school, or a parent’s contact details.</p>
+                    <p>A parent or guardian can refuse the download, remove the app, and use Apple’s Screen Time and Family Sharing controls to decide what is installed.</p>
+                </article>
+
+                <article id="pages">
+                    <h2>Paper on this desk</h2>
+                    <p>The lobby page and this guide are static files. They contain no account form, no comment box, and no analytics script. Opening them does not submit a shift, a name, or a score. The host that serves the files may keep ordinary connection logs for its own operation. Those logs are not a place where gameplay is typed in, and this site does not add a tracker of its own.</p>
+                </article>
+
+                <article id="ask">
+                    <h2>If you need something changed</h2>
+                    <p>Because the publisher does not collect a shift, there is no remote record to export, correct, or delete. Adjust controls on the device, or delete the app to drop what that install stored. Rights you may have under a privacy law still apply to whoever actually holds data about you. For an App Store download, that party is Apple. For this game’s version 1.0, it is not the publisher.</p>
+                    <p>Questions about this guide can be sent from the product page: <a href="https://apps.apple.com/us/app/static-hours/id6842379202?uo=4" target="_blank" rel="noopener noreferrer">Static Hours on the App Store</a>.</p>
+                </article>
+
+                <article id="later">
+                    <h2>When this guide is replaced</h2>
+                    <p>If a future build adds an account, a network feature, or any collection, the text above will be retired. The date at the top of the page will move, and the old sentences will not be offered as a description of that newer build. Until that happens, a shift stays on the handset that started it.</p>
+                </article>
+            </div>
+        </div>
+
+        <div class="end">
+            <a class="home" href="index.html">Back to the lobby</a>
+            <a class="store" href="https://apps.apple.com/us/app/static-hours/id6842379202?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+        </div>
+    </main>
+</body>
+</html>
